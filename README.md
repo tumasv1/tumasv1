@@ -1,61 +1,23 @@
 ## Михаил Тумасов
 
-Архитектор LLM-слоя и AI Technical Manager. 9+ лет в IT: системный аналитик -> проджект -> руководитель отдела системного анализа в финтех. Сейчас проектирую и строю LLM-инфраструктуру целиком, от архитектурных решений до продакшн на собственном сервере.
+**AI Product Builder · Forward Deployed Engineer**
 
-> Ищу роль на стыке архитектуры и управления: AI Technical Manager, AI Product Manager, Архитектор LLM-слоя.
+Внедряю AI-продукты в компании. Сам разбираюсь в задаче, собираю решение и довожу его до запуска. До AI-консалтинга три года руководил группой из 18 аналитиков.
 
-📡 **[Мой AI-радар](https://tumasv1.github.io/tech-radar/)** — какими технологиями владею, что использую сейчас и что в фокусе развития.
+### Корпоративная AI-платформа для компании из примерно 500 сотрудников
 
----
+Как внешний AI-консультант внедрил платформу в лизинговой компании. Лично провел интервью, спроектировал и настроил OpenWebUI, LiteLLM и Langfuse, отладил сервисы, запускал выкладки через GitLab CI/CD и обучал пользователей. С инфраструктурой помогал один DevOps.
 
-### 🏗️ LLM-контур, который я спроектировал и держу в проде
+Платформа работает и развивается. Запустил пилот «Разбор таблиц» для Excel и CSV, добавил расширения OpenWebUI и собрал прототип коннектора Bitrix24. Отдельно разработал и запустил агента для кредитных аналитиков. Они используют его для подготовки заключений, первичной оценки заявок и анализа денежных потоков. По их отзывам, агент помогает замечать связи и признаки риска, важные для заключения.
 
-Проекты ниже складываются в единую платформу. Тот же набор слоев строят внутренние LLM-команды крупных компаний:
+### «Опционная лаборатория» на «Инвест. Премаркете» Т-Банка
 
-```
- Приложения: RAG-агент, Harness агенты, Telegram-боты и др. 
-      |
- LLM-шлюз (LiteLLM): маршрутизация, fallback, бюджеты
-      |
- Провайдеры: OpenRouter, DeepSeek и др.
-      |
- Observability: Langfuse (трейсы) + Prometheus/Grafana (метрики)
-```
+**Номинация «Лучший AI-агент для инвестиций».** Был капитаном команды mAGIc и лично представил продукт жюри. Вдвоем собрали «Опционную лабораторию» с генеративным интерфейсом на A2UI и интеграцией T-Invest MCP. Агент собирает экран под вопрос инвестора, а расчеты выполняет код. Мой вклад — сценарий, веб-прототип, сравнение React и Flutter, выкладка и финальное демо.
 
-Каждое архитектурное решение записано с альтернативами и trade-offs: только в проекте Agentic-RAG 16 ADR.
+### Публичные проекты
 
-**[Agentic-RAG](https://github.com/tumasv1/RAGv2-Agentic-RAG)**: агентный RAG-ассистент по базе знаний Obsidian.
-Async LangGraph ReAct-агент с гибридным поиском (dense e5-large + BM25 + RRF fusion), Parent-Child чанкинг, кросс-энкодер reranking, guardrails против зацикливания и галлюцинаций. Качество измеряю, а не оцениваю на глаз: RAGAS на 18 golden set, faithfulness 0.85.
+- **[RAGv2 / Agentic RAG](https://github.com/tumasv1/RAGv2-Agentic-RAG)** — ассистент для базы знаний Obsidian. LangGraph, гибридный поиск, MCP-инструменты, оценка RAGAS и трейсинг.
+- **[LLM Gateway](https://github.com/tumasv1/LLM-gateway)** — единая точка доступа к LLM-провайдерам на LiteLLM с маршрутизацией, резервными моделями и бюджетами.
+- **[Технологический радар](https://tumasv1.github.io/tech-radar/)** — инструменты, которыми пользуюсь, и примеры применения.
 
-**[LLM Gateway](https://github.com/tumasv1/LLM-gateway)**: единая точка доступа ко всем LLM-провайдерам.
-LiteLLM Proxy с маршрутизацией и fallback. Виртуальные ключи с бюджетами и лимитами rpm/tpm по проектам, учет расходов в PostgreSQL. Через шлюз ходят все AI-инструменты.
-
-**[Langfuse](https://github.com/tumasv1/Langfuse)**: self-hosted трейсинг LLM-запросов.
-Полный стек v3 (ClickHouse, PostgreSQL, Redis, MinIO) в изолированном LXC. Два источника трейсов в один проект: шлюз дает плоские вызовы, LangGraph-агент отдает полное дерево диалога. Видно, на каком шаге агент что происходит и сколько стоит каждый ответ.
-
-Плюс несколько проектов поменьше: [Telegram-бот](https://github.com/tumasv1/bot-speech2text) для транскрибации встреч с диаризацией спикеров и авто-резюме, и автономный AI-агент с интеграциями Mail, Calendar и Obsidian (через собственный MCP-сервер).
-
----
-
-### 🛠️ Навыки
-
-| Область | Чем подтверждено |
-|---|---|
-| Агентные архитектуры: LangGraph, ReAct, MCP, guardrails | [Agentic-RAG](https://github.com/tumasv1/RAGv2-Agentic-RAG), автономный агент с MCP-сервером |
-| RAG: гибридный поиск, чанкинг, reranking | [Agentic-RAG](https://github.com/tumasv1/RAGv2-Agentic-RAG), 16 ADR |
-| Оценка качества LLM: RAGAS, golden sets, LLM-судья | faithfulness 0.85 на 18 кейсах |
-| LLM-инфраструктура: шлюз, бюджеты, мультитенантность | [LLM Gateway](https://github.com/tumasv1/LLM-gateway) |
-| Observability: трейсинг, метрики, расходы | [Langfuse](https://github.com/tumasv1/Langfuse) + Prometheus/Grafana |
-| Python, FastAPI, Qdrant, PostgreSQL, Redis, Docker | весь стек выше написан и развернут мной |
-
----
-
-### 👥 Что я умею как управленец
-
-- Руководил группой из 18 аналитиков, за год вырастил ее на 70%
-- Выстроил процессы: SDLC, SLA, оценка трудозатрат, онбординг, вторая линия поддержки
-
-
----
-
-📬 Связаться со мной: [![Telegram](https://img.shields.io/badge/Telegram-@MikhailTumasov-2CA5E0?style=flat&logo=telegram&logoColor=white)](https://t.me/MikhailTumasov) · [![Email](https://img.shields.io/badge/Email-tumasv1@gmail.com-D14836?style=flat&logo=gmail&logoColor=white)](mailto:tumasv1@gmail.com)
+[Telegram](https://t.me/MikhailTumasov) · [Email](mailto:tumasv1@gmail.com)
